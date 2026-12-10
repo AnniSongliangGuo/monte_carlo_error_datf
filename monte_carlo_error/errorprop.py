@@ -16,8 +16,8 @@ input = [ #("normal", 0.0, 1.0), #normal distribution with mean 0 and std 1
 #it inputs these into the function and outputs the result
 
 
-def prop_func(a,b,x): #example of what a propagation function could be
-    y = a*x + b
+def test_func(a,b): #example of what a propagation function could be
+    y = a + b
     return y
 
 def carlofunc(func,arg): #takes a error propagation function (func), and generates data from a list (arg)
@@ -30,7 +30,7 @@ def carlofunc(func,arg): #takes a error propagation function (func), and generat
     for i in range(len(arg)): 
         dist_type = arg[i][0] #distribution type
 
-        #these are the following distributions
+        #these are the following distributions, generated with numpy random
         if dist_type == "normal":
             samples = rng.normal(loc = arg[i][1], scale=arg[i][2], size=sample_size)
             all_data[i] = samples
@@ -48,6 +48,12 @@ def carlofunc(func,arg): #takes a error propagation function (func), and generat
             all_data[i] = samples #note: the empirical has a certain amount of samples already. This won't work if sample size and empirical data is different
 
     print(all_data)
+    #we now want to put our data into the function
+    data_func = np.empty(shape=(sample_size))
+    for i in range(sample_size):
+       data_func[i] = func(*all_data[:,i])
+    print(data_func)
 
 
-carlofunc(5,input)
+
+carlofunc(test_func,input)
