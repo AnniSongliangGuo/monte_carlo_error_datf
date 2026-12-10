@@ -8,30 +8,37 @@ from collections.abc import Callable #function dtype
 #our function goes through a for loop generating the distributions for these with numpy random 
 #it inputs these into the propagating function and outputs the resulting data
 
-#note to future self: IMPLEMENT DOCSTRINGS AND DTYPES!!!!
-
-def prop_func(func: Callable,data: List[Tuple[str,float]],sample_size: int,seed: int) -> np.ndarray: #takes a error propagation function (func), and generates data from a list of criteria (data)
+def prop_func(func: Callable,data: List[Tuple[str,float]],sample_size: int,seed: int) -> np.ndarray[float]: #takes a error propagation function (func), and generates data from a list of criteria (data)
     #the amount of samples is (sample_size) and the random seed used is (seed)
     #we want it to accept a function, along with arguments for the inputs
     """
    Error propagating function using Monte Carlo simulation.
 
-    Args:
-        func (Callable): The function to error propagate on.
-        data (List[Tuple[str,int]]): Information about the data to generate a distribution. It can generate normal, Poisson and constant distributions. 
-            Can also sample from empirical data. 
-            The data is a list with tuples indicating "normal", "poisson", "constant" or "empirical" in the string of the tuple. 
-            The float part of the tuple takes information about the distribution to be generated (mean, std, lambda etc.).
-        sample_size (int): Amount of samples to be generated.
-        seed (int): Seed for the random number generator. 
+    **Parameters**:
+        func *(Callable)*: The function to error propagate on.
+            
+        
+        data *(List[Tuple[str,int]])*: 
+            Information about the data to generate a distribution. 
+            It can generate normal, Poisson and constant distributions. Can also sample from empirical data. 
+            The data is a list with tuples indicating "normal", "poisson", "constant" or "empirical" in the string of the tuple.
 
-    Returns:
+
+
+        sample_size *(int)*: Amount of samples to be generated.
+
+        
+        seed *(int)*: Seed for the random number generator. 
+
+    **Returns**:
         Numpy array with data from the error propagated function, on the basis of the inputted distribution data.
 
-    Example:
+    **Example**:
         >>> def errorfunc(a,b):
-        >>>     return a + b
+            return a + b
+
         >>> prop_func(errorfunc, [("normal",0,1),("poisson",1)], 10, 42)
+
         [11.30471708 10.96001589 10.7504512  11.94056472 11.04896481 11.69782049 11.1278404 9.68375741 12.98319884 10.14695607]
     """
    
