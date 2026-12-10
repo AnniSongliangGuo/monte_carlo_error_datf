@@ -5,7 +5,7 @@ import numpy as np
 input = [ #("normal", 0.0, 1.0), #normal distribution with mean 0 and std 1
          ("poisson", 1), #poisson with lambda 1
         ("constant", 5), #constant, here with value 5
-        #("empirical", 0) #empirical, for empirical data. Right now 0
+        #("empirical", []) #empirical, for empirical data. The input should be a list or numpy array.
 
          ] 
 
@@ -42,6 +42,10 @@ def carlofunc(func,arg): #takes a error propagation function (func), and generat
         elif dist_type == "constant":
             samples = np.full((1,sample_size),arg[i][1])
             all_data[i] = samples
+
+        elif dist_type == "empirical":
+            samples = arg[i][1]
+            all_data[i] = samples #note: the empirical has a certain amount of samples already. This won't work if sample size and empirical data is different
 
     print(all_data)
 
