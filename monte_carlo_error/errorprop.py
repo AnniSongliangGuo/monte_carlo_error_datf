@@ -1,3 +1,5 @@
+import numpy as np
+
 
 #example inputs we want our function to take
 input = [ ("normal", 0.0, 1.0), #normal distribution with mean 0 and std 1
@@ -20,5 +22,9 @@ def prop_func(a,b,x): #example of what a propagation function could be
 
 def carlofunc(func,arg): #takes a error propagation function (func), and generates data from a list (arg)
     #we want it to accept a function, along with arguments for the inputs
+    rng = np.random.default_rng(10) #seed for randomization
+    sample_size = 1_000 #amount of samples
     for i in range(len(arg)): 
-        dist_type = arg[0][0]
+        dist_type = arg[i][0]
+        if dist_type == "normal":
+            samples = rng.normal(loc = arg[i][1], scale=arg[i][2], size=sample_size)
