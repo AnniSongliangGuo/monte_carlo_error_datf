@@ -3,14 +3,16 @@ from typing import List, Tuple #to have these two dtypes as an option
 from collections.abc import Callable #function dtype
 
 #plan for our inputs:
-#our function takes another function along with inputs, X,Y,Z and so on
-#X,Y,Z need to say whether they are normal, poisson, etc., and their "settings (mean, std, lambda...)" 
-#our function goes through a for loop generating the distributions for these with numpy random 
-#it inputs these into the propagating function and outputs the resulting data
+#our function takes another function along with input data, (X,Y,Z) and so on
+#X,Y,Z needs to say whether they are normal, poisson, etc., and their "settings" (normal must inculde (mean, std), poisson must include lambda...)
+#our function goes through a for loop generating the distributions for the distribution data with numpy random 
+#it inputs the data into the function we are error propagating and outputs the resulting data
 
-def prop_func(func: Callable,data: List[Tuple[str,float]],sample_size: int,seed: int) -> np.ndarray[float]: #takes a error propagation function (func), and generates data from a list of criteria (data)
+def prop_func(func: Callable,data: List[Tuple[str,float]],sample_size: int,seed: int) -> np.ndarray[float]: #takes an error propagation function (func), and generates data from a list of criteria (data)
     #the amount of samples is (sample_size) and the random seed used is (seed)
     #we want it to accept a function, along with arguments for the inputs
+
+    #some docstring text:
     """
    Error propagating function using Monte Carlo simulation.
 
@@ -43,10 +45,10 @@ def prop_func(func: Callable,data: List[Tuple[str,float]],sample_size: int,seed:
     """
    
     rng = np.random.default_rng(seed) #seed for randomization
-    all_data = np.empty(shape=(len(data),sample_size)) #we want to append the distributions to an array
+    all_data = np.empty(shape=(len(data),sample_size)) #we want to append the data distributions to an array
 
 
-    for i in range(len(data)): 
+    for i in range(len(data)): #we go through the tuples list
         dist_type = data[i][0] #distribution type
 
         #these are the following distributions, generated with numpy random
@@ -71,9 +73,10 @@ def prop_func(func: Callable,data: List[Tuple[str,float]],sample_size: int,seed:
             
             all_data[i] = samples 
 
-        else:
+        else: #raise error if it is none of those types
             raise ValueError(f"'{dist_type}' is unexpected in argument data. Expected data distributions are 'normal', 'poisson', 'constant' or 'empirical'.")
     #print(all_data)
+
     #we now want to put our data into the function
     data_func = np.empty(shape=(sample_size))
     for i in range(sample_size):
