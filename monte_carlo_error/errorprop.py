@@ -2,9 +2,9 @@ import numpy as np
 
 
 #example inputs we want our function to take
-input = [ #("normal", 0.0, 1.0), #normal distribution with mean 0 and std 1
+input = [ ("normal", 10.0, 1.0), #normal distribution with mean 10 and std 1
+         ("constant", 4), #constant, here with value 4
          ("poisson", 1), #poisson with lambda 1
-        ("constant", 5), #constant, here with value 5
         #("empirical", []) #empirical, for empirical data. The input should be a list or numpy array.
 
          ] 
@@ -16,14 +16,16 @@ input = [ #("normal", 0.0, 1.0), #normal distribution with mean 0 and std 1
 #it inputs these into the function and outputs the result
 
 
-def test_func(a,b): #example of what a propagation function could be
-    y = a + b
+def test_func(x,a,b): #example of what a propagation function could be
+    y = a*x + b
     return y
 
-def carlofunc(func,arg): #takes a error propagation function (func), and generates data from a list (arg)
+def carlofunc(func,arg,size,seed): #takes a error propagation function (func), and generates data from a list of criteria (arg)
+    #the amount of samples is (size) and the random seed used is (seed)
     #we want it to accept a function, along with arguments for the inputs
-    rng = np.random.default_rng(10) #seed for randomization
-    sample_size = 1_0 #amount of samples
+
+    rng = np.random.default_rng(seed) #seed for randomization
+    sample_size = size #amount of samples
     all_data = np.empty(shape=(len(arg),sample_size)) #we want to append the distributions to an array
 
 
@@ -47,13 +49,12 @@ def carlofunc(func,arg): #takes a error propagation function (func), and generat
             samples = arg[i][1]
             all_data[i] = samples #note: the empirical has a certain amount of samples already. This won't work if sample size and empirical data is different
 
-    print(all_data)
+    #print(all_data)
     #we now want to put our data into the function
     data_func = np.empty(shape=(sample_size))
     for i in range(sample_size):
        data_func[i] = func(*all_data[:,i])
-    print(data_func)
+    
+    return data_func
 
-
-
-carlofunc(test_func,input)
+print(carlofunc(test_func,input,100,42)) #should generate 100 samples from our input distribution settings, based on seed 42, and give us results based on our test_func
