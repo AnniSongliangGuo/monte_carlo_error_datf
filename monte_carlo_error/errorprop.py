@@ -79,20 +79,3 @@ def prop_func(func: Callable,data: List[Tuple[str,float]],sample_size: int,seed:
     for i in range(sample_size):
        data_func[i] = func(*all_data[:,i])
     return data_func
-
-
-
-#example inputs we want our function to take
-input = [ ("normal", 10.0, 1.0), #normal distribution with mean 10 and std 1
-         #("constant", 4), #constant, here with value 4
-         ("poisson", 1), #poisson with lambda 1
-        ("empirical", [1,2,3,4,5,6,7,8,9,10]) #empirical, for empirical data. The input should be a list or numpy array.
-
-         ] 
-
-def test_func(x,a,b): #example of what a propagation function could be
-    y = a*x + b
-    return y
-
-
-print(prop_func(test_func,input,10,42)) #should generate 100 samples from our input distribution settings, based on seed 42, and give us results based on our test_func
