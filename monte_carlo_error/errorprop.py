@@ -2,10 +2,10 @@ import numpy as np
 
 
 #example inputs we want our function to take
-input = [ ("normal", 0.0, 1.0), #normal distribution with mean 0 and std 1
+input = [ #("normal", 0.0, 1.0), #normal distribution with mean 0 and std 1
          ("poisson", 1), #poisson with lambda 1
         ("constant", 5), #constant, here with value 5
-        ("empirical", 0) #empirical, for empirical data. Right now 0
+        #("empirical", 0) #empirical, for empirical data. Right now 0
 
          ] 
 
@@ -23,16 +23,27 @@ def prop_func(a,b,x): #example of what a propagation function could be
 def carlofunc(func,arg): #takes a error propagation function (func), and generates data from a list (arg)
     #we want it to accept a function, along with arguments for the inputs
     rng = np.random.default_rng(10) #seed for randomization
-    sample_size = 1_000 #amount of samples
+    sample_size = 1_0 #amount of samples
+    all_data = np.empty(shape=(len(arg),sample_size)) #we want to append the distributions to an array
+
+
     for i in range(len(arg)): 
         dist_type = arg[i][0] #distribution type
 
         #these are the following distributions
         if dist_type == "normal":
             samples = rng.normal(loc = arg[i][1], scale=arg[i][2], size=sample_size)
+            all_data[i] = samples
 
         elif dist_type == "poisson":
             samples = rng.poisson(lam = arg[i][1], size = sample_size)
+            all_data[i] = samples
 
         elif dist_type == "constant":
-            samples = arg[i][1] * sample_size
+            samples = np.full((1,sample_size),arg[i][1])
+            all_data[i] = samples
+
+    print(all_data)
+
+
+carlofunc(5,input)
