@@ -1,24 +1,10 @@
 import numpy as np
 
-
-#example inputs we want our function to take
-input = [ ("normal", 10.0, 1.0), #normal distribution with mean 10 and std 1
-         ("constant", 4), #constant, here with value 4
-         ("poisson", 1), #poisson with lambda 1
-        #("empirical", []) #empirical, for empirical data. The input should be a list or numpy array.
-
-         ] 
-
 #plan for our inputs:
 #our function takes another function along with inputs, X,Y,Z and so on
-#X,Y,Z need to say whether they are normal, poisson, etc., and their "settings" 
+#X,Y,Z need to say whether they are normal, poisson, etc., and their "settings (mean, std, lambda...)" 
 #our function goes through a for loop generating the distributions for these with numpy random 
-#it inputs these into the function and outputs the result
-
-
-def test_func(x,a,b): #example of what a propagation function could be
-    y = a*x + b
-    return y
+#it inputs these into the propagating function and outputs the resulting data
 
 def carlofunc(func,arg,size,seed): #takes a error propagation function (func), and generates data from a list of criteria (arg)
     #the amount of samples is (size) and the random seed used is (seed)
@@ -56,5 +42,20 @@ def carlofunc(func,arg,size,seed): #takes a error propagation function (func), a
        data_func[i] = func(*all_data[:,i])
     
     return data_func
+
+
+
+
+#example inputs we want our function to take
+input = [ ("normal", 10.0, 1.0), #normal distribution with mean 10 and std 1
+         ("constant", 4), #constant, here with value 4
+         ("poisson", 1), #poisson with lambda 1
+        #("empirical", []) #empirical, for empirical data. The input should be a list or numpy array.
+
+         ] 
+
+def test_func(x,a,b): #example of what a propagation function could be
+    y = a*x + b
+    return y
 
 print(carlofunc(test_func,input,100,42)) #should generate 100 samples from our input distribution settings, based on seed 42, and give us results based on our test_func
