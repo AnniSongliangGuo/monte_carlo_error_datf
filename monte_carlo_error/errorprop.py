@@ -25,6 +25,14 @@ def carlofunc(func,arg): #takes a error propagation function (func), and generat
     rng = np.random.default_rng(10) #seed for randomization
     sample_size = 1_000 #amount of samples
     for i in range(len(arg)): 
-        dist_type = arg[i][0]
+        dist_type = arg[i][0] #distribution type
+
+        #these are the following distributions
         if dist_type == "normal":
             samples = rng.normal(loc = arg[i][1], scale=arg[i][2], size=sample_size)
+
+        elif dist_type == "poisson":
+            samples = rng.poisson(lam = arg[i][1], size = sample_size)
+
+        elif dist_type == "constant":
+            samples = arg[i][1] * sample_size
