@@ -72,7 +72,7 @@ def prop_func(func: Callable,data: List[Tuple[str,float]],sample_size: int,seed:
             all_data[i] = samples 
 
         else:
-            raise ValueError(f"'{dist_type}' is unexpected in argument data. Expected string in data is 'normal', 'poisson', 'constant' or 'empirical'.")
+            raise ValueError(f"'{dist_type}' is unexpected in argument data. Expected data distributions are 'normal', 'poisson', 'constant' or 'empirical'.")
     #print(all_data)
     #we now want to put our data into the function
     data_func = np.empty(shape=(sample_size))
@@ -86,12 +86,12 @@ def prop_func(func: Callable,data: List[Tuple[str,float]],sample_size: int,seed:
 input = [ ("normal", 10.0, 1.0), #normal distribution with mean 10 and std 1
          #("constant", 4), #constant, here with value 4
          ("poisson", 1), #poisson with lambda 1
-        #("empirical", []) #empirical, for empirical data. The input should be a list or numpy array.
+        ("empirical", [1,2,3,4,5,6,7,8,9,10]) #empirical, for empirical data. The input should be a list or numpy array.
 
          ] 
 
-def test_func(a,b): #example of what a propagation function could be
-    y = a + b
+def test_func(x,a,b): #example of what a propagation function could be
+    y = a*x + b
     return y
 
 
