@@ -21,8 +21,8 @@ def prop_func(func: Callable,data: list[tuple[str,float]],sample_size: int = 10_
         
         data *(List[Tuple[str,int]])*: 
             Information about the data to generate a distribution. 
-            It can generate normal, Poisson and constant distributions. Can also sample from empirical data. 
-            The data is a list with tuples indicating "normal", "poisson", "constant" or "empirical" in the string of the tuple.
+            It can generate normal, Poisson, uniform and constant distributions. Can also sample from empirical data. 
+            The data must be a list with tuples indicating "normal", "poisson", "uniform", "constant" or "empirical" in the string of the tuple.
 
 
 
@@ -71,6 +71,9 @@ def prop_func(func: Callable,data: list[tuple[str,float]],sample_size: int = 10_
                 raise ValueError(f"Length of empirical data does not match sample_size. Empirical data has size={len(samples)} and sample_size has size={sample_size}.")
             
             all_data[i] = samples 
+
+        elif dist_type == "uniform": #added a uniform data type
+            samples = rng.uniform(data[i][1],data[i][2], size=sample_size)
 
         else: #raise error if it is none of those types
             raise ValueError(f"'{dist_type}' is unexpected in argument data. Expected data distributions are 'normal', 'poisson', 'constant' or 'empirical'.")
