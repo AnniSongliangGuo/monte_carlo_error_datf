@@ -1,5 +1,4 @@
 import numpy as np
-from typing import List, Tuple #to have these two dtypes as an option
 from collections.abc import Callable #function dtype
 
 #plan for our inputs:
@@ -8,7 +7,7 @@ from collections.abc import Callable #function dtype
 #our function goes through a for loop generating the distributions for the distribution data with numpy random 
 #it inputs the data into the function we are error propagating and outputs the resulting data
 
-def prop_func(func: Callable,data: List[Tuple[str,float]],sample_size: int,seed: int) -> np.ndarray[float]: #takes an error propagation function (func), and generates data from a list of criteria (data)
+def prop_func(func: Callable,data: list[tuple[str,float]],sample_size: int = 10_000,seed: int = None) -> np.ndarray[float]: #takes an error propagation function (func), and generates data from a list of criteria (data)
     #the amount of samples is (sample_size) and the random seed used is (seed)
     #we want it to accept a function, along with arguments for the inputs
 
