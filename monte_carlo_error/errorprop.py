@@ -74,6 +74,7 @@ def prop_func(func: Callable,data: list[tuple[str,float]],sample_size: int = 10_
 
         elif dist_type == "uniform": #added a uniform data type
             samples = rng.uniform(data[i][1],data[i][2], size=sample_size)
+            all_data[i] = samples
 
         else: #raise error if it is none of those types
             raise ValueError(f"'{dist_type}' is unexpected in argument data. Expected data distributions are 'normal', 'poisson', 'constant' or 'empirical'.")
