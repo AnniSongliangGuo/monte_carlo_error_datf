@@ -14,6 +14,8 @@ def prop_func(func: Callable,data: list[tuple[str,float]],sample_size: int = 10_
     #some docstring text:
     """
    Error propagating function using Monte Carlo simulation.
+   Takes a function and an input list with requirements for generating data, and outputs data for said function using the inputted list.
+   Can set amount of desired datapoints, and a random seed for reproducibility. 
 
     **Parameters**:
         func *(Callable)*: The function to error propagate on.
