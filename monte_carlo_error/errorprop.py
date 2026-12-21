@@ -71,9 +71,12 @@ def prop_func(func: Callable,data: list[tuple[str,float]],sample_size: int = 10_
                 samples = data[i][1]
             elif random == True:
                 samples = np.array([])
+                random.seed(seed)
                 for i in range(sample_size):
                     sample_data = random.choice(data[i][1])
                     samples = np.append(samples,sample_data)
+            else:
+                raise ValueError(f"random was not set to True or False.")
 
             #we raise an error if the sample size doesn't match empirical data
             if len(samples) != sample_size:
