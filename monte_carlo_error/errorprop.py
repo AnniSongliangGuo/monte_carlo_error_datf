@@ -1,4 +1,5 @@
 import numpy as np
+import random
 from collections.abc import Callable #function dtype
 
 #plan for our inputs:
@@ -7,7 +8,7 @@ from collections.abc import Callable #function dtype
 #our function goes through a for loop generating the distributions for the distribution data with numpy random 
 #it inputs the data into the function we are error propagating and outputs the resulting data
 
-def prop_func(func: Callable,data: list[tuple[str,float]],sample_size: int = 10_000,seed: int = None) -> np.ndarray[float]: #takes an error propagation function (func), and generates data from a list of criteria (data)
+def prop_func(func: Callable,data: list[tuple[str,float]],sample_size: int = 10_000,seed: int = None, random: bool = False) -> np.ndarray[float]: #takes an error propagation function (func), and generates data from a list of criteria (data)
     #the amount of samples is (sample_size) and the random seed used is (seed)
     #we want it to accept a function, along with arguments for the inputs
 
@@ -66,7 +67,13 @@ def prop_func(func: Callable,data: list[tuple[str,float]],sample_size: int = 10_
             all_data[i] = samples
 
         elif dist_type == "empirical":
-            samples = data[i][1]
+            if random == False:
+                samples = data[i][1]
+            elif random == True:
+                samples = np.array([])
+                for i in range(sample_size):
+                    sample_data = random.choice(data[i][1])
+                    samples = np.append(samples,sample_data)
 
             #we raise an error if the sample size doesn't match empirical data
             if len(samples) != sample_size:
