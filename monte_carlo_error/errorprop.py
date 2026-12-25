@@ -8,7 +8,7 @@ from collections.abc import Callable #function dtype
 #our function goes through a for loop generating the distributions for the distribution data with numpy random 
 #it inputs the data into the function we are error propagating and outputs the resulting data
 
-def prop_func(func: Callable,data: list[tuple[str,float]],sample_size: int = 10_000,seed: int = None, bootstrap: bool = False) -> np.ndarray[float]: #takes an error propagation function (func), and generates data from a list of criteria (data)
+def prop_func(func: Callable,data: list[tuple[str,float]],sample_size: int = 10_000,seed: int|None = None, bootstrap: bool = False) -> np.ndarray[float]: #takes an error propagation function (func), and generates data from a list of criteria (data)
     #the amount of samples is (sample_size) and the random seed used is (seed)
     #we want it to accept a function, along with arguments for the inputs
 
@@ -29,12 +29,12 @@ def prop_func(func: Callable,data: list[tuple[str,float]],sample_size: int = 10_
 
 
 
-        sample_size *(int)*: Amount of samples to be generated.
+        sample_size *(int)*: Amount of samples to be generated. Default 10_000. 
 
         
-        seed *(int)*: Seed for the random number generator. 
+        seed *(int)|None*: Seed for the random number generator. Default None.
 
-        bootstrap *(bool)*: If True, bootstrap samples from a given empirical dataset. 
+        bootstrap *(bool)*: If True, bootstrap samples from a given empirical dataset. Default False.
 
     **Returns**:
         Numpy array with data from the error propagated function, on the basis of the inputted distribution data.
