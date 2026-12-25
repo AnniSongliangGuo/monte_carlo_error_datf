@@ -34,6 +34,8 @@ def prop_func(func: Callable,data: list[tuple[str,float]],sample_size: int = 10_
         
         seed *(int)*: Seed for the random number generator. 
 
+        bootstrap *(bool)*: If True, bootstrap samples from a given empirical dataset. 
+
     **Returns**:
         Numpy array with data from the error propagated function, on the basis of the inputted distribution data.
 
