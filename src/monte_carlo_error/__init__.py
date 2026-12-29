@@ -10,4 +10,4 @@ from .input_types import Model
 from .input_types import RandomInput
 
 from . import errorprop2
-from .errorprop2 import prop_func
+from .errorprop import prop_func
