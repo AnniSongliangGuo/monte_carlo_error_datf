@@ -6,7 +6,7 @@ import random
 #We make each class
 class RandomInput:
     """Class representing random variables""" 
-    def sample(self, rng: np.random.Generator) -> Any:
+    def sample(self, seed: np.random.Generator) -> Any:
         ...
 
 class Constant: #returns constants
@@ -22,7 +22,7 @@ class Constant: #returns constants
         """Initializes the object (constant)."""
         self.constant = constant
 
-    def sample(self:object) -> float:
+    def sample(self:object,seed:any) -> float:
         """
         Returns the constant as the sample.
         """
@@ -51,7 +51,7 @@ class Empirical: #bootstrap picks from data using random choice
         return random.choice(self.data)
 
 
-class Model: #should take a model and return samples using the model?
+class Model(RandomInput): #should take a model and return samples using the model?
     """
     Class representing data generated from a model.
     

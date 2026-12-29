@@ -1,7 +1,8 @@
 import numpy as np
 import random
 from collections.abc import Callable #function dtype
-
+from monte_carlo_error import input_types as inp
+from monte_carlo_error.input_types import RandomInput
 
 #plan for editing the propagation function:
 #we import the randominputs as a type
@@ -9,8 +10,9 @@ from collections.abc import Callable #function dtype
 #the normal and poisson functions need to look at the model function instead
 #and also something with RandomInput
 #this means we might also rework the data paramerter's type?
+#the data's type should probably then be list[class[seed]]
 
-def prop_func(func: Callable,data: list[tuple[str,float]],sample_size: int = 10_000,seed: int|None = None, bootstrap: bool = False) -> np.ndarray[float]: #takes an error propagation function (func), and generates data from a list of criteria (data)
+def prop_func(func: Callable, data: list[RandomInput], sample_size: int = 10_000, seed: any = None) -> np.ndarray[float]: #takes an error propagation function (func), and generates data from a list of criteria (data)
 
     """
    Error propagating function using Monte Carlo simulation.
@@ -52,49 +54,26 @@ def prop_func(func: Callable,data: list[tuple[str,float]],sample_size: int = 10_
 
 
     for i in range(len(data)): #we go through the tuples list
-        dist_type = data[i][0] #distribution type
+        sample_list = np.array([])
+        for j in range(sample_size):
+            sample = data[i].sample(seed) #should now use the method sample from whatever input type it is
+            sample_list = np.append(sample_list,sample)
+        all_data[i] = sample_list
 
-        #these are the following distributions, generated with numpy random
-        if dist_type == "normal":
-            samples = rng.normal(loc = data[i][1], scale=data[i][2], size=sample_size)
-            all_data[i] = samples
-
-        elif dist_type == "poisson":
-            samples = rng.poisson(lam = data[i][1], size = sample_size)
-            all_data[i] = samples
-
-        elif dist_type == "constant":
-            samples = np.full((1,sample_size),data[i][1])
-            all_data[i] = samples
-
-        elif dist_type == "empirical":
-            if bootstrap == False:
-                samples = data[i][1]
-            elif bootstrap == True:
-                samples = np.array([])
-                random.seed(seed)
-                for j in range(sample_size):
-                    sample_data = random.choice(data[i][1])
-                    samples = np.append(samples,sample_data)
-            else:
-                raise ValueError(f"random was not set to True or False.")
-
-            #we raise an error if the sample size doesn't match empirical data
-            if len(samples) != sample_size:
-                raise ValueError(f"Length of empirical data does not match sample_size. Empirical data has size={len(samples)} and sample_size has size={sample_size}.")
-            
-            all_data[i] = samples 
-
-        elif dist_type == "uniform": #added a uniform data type
-            samples = rng.uniform(data[i][1],data[i][2], size=sample_size)
-            all_data[i] = samples
-
-        else: #raise error if it is none of those types
-            raise ValueError(f"'{dist_type}' is unexpected in argument data. Expected data distributions are 'normal', 'poisson', 'constant' or 'empirical'.")
-    #print(all_data)
 
     #we now want to put our data into the function
     data_func = np.empty(shape=(sample_size))
     for i in range(sample_size):
-       data_func[i] = func(*all_data[:,i])
+        data_func[i] = func(*all_data[:,i])
     return data_func
+
+
+def f(x):
+    return x
+
+list = [2,3,4,6]
+def exponential(rng: np.random.Generator) -> float:
+    return np.random.exponential(10)
+
+data = [inp.Constant(10),inp.Empirical(list),inp.Model(exponential)]
+print(prop_func(f,data=data,sample_size=5))
