@@ -14,3 +14,11 @@ class Poisson:
 
     def sample(self:object, seed:any) -> float:
         return np.random.poisson(self.lam)
+
+class Uniform:
+    def __init__(self:object, min_value:float, max_value: float):
+        self.minval = min_value
+        self.maxval = max_value
+
+    def sample(self:object,seed:any) -> float:
+        return np.random.uniform(self.minval,self.maxval)
