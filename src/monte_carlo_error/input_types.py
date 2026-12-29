@@ -2,6 +2,8 @@
 # from collections.abc import Callable
 # import numpy as np
 
+#commented out because the init file does it for us
+
 #We make each class
 class RandomInput:
     """Class representing random variables""" 
