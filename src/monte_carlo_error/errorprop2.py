@@ -2,17 +2,16 @@ import numpy as np
 import random
 from collections.abc import Callable #function dtype
 
-#plan for our inputs:
-#our function takes another function along with input data, (X,Y,Z) and so on
-#X,Y,Z needs to say whether they are normal, poisson, etc., and their "settings" (normal must inculde (mean, std), poisson must include lambda...)
-#our function goes through a for loop generating the distributions for the distribution data with numpy random 
-#it inputs the data into the function we are error propagating and outputs the resulting data
+
+#plan for editing the propagation function:
+#we import the randominputs as a type
+#every time it needs a sample, we tell it to look into the classes in input_types instead
+#the normal and poisson functions need to look at the model function instead
+#and also something with RandomInput
+#this means we might also rework the data paramerter's type?
 
 def prop_func(func: Callable,data: list[tuple[str,float]],sample_size: int = 10_000,seed: int|None = None, bootstrap: bool = False) -> np.ndarray[float]: #takes an error propagation function (func), and generates data from a list of criteria (data)
-    #the amount of samples is (sample_size) and the random seed used is (seed)
-    #we want it to accept a function, along with arguments for the inputs
 
-    #some docstring text:
     """
    Error propagating function using Monte Carlo simulation.
    Takes a function and an input list with requirements for generating data, and outputs data for said function using the inputted list.
