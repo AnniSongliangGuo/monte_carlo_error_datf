@@ -1,7 +1,7 @@
-import numpy as np
-import random
-from collections.abc import Callable #function dtype
-from monte_carlo_error.input_types import RandomInput
+# import numpy as np
+# from collections.abc import Callable #function dtype
+# from monte_carlo_error.input_types import RandomInput
+#commenting this out because i put it all in the __init__.py file
 
 #plan for editing the propagation function:
 #we import the randominputs as a type
@@ -33,7 +33,14 @@ def prop_func(func: Callable, data: list[RandomInput], sample_size: int = 10_000
         Numpy array with data from the error propagated function, on the basis of the inputted distribution data.
 
     Example:
-    
+        >>> import monte_carlo_error as mce
+        >>> list = [2,5.5,3,7]
+        >>> data = [mce.Empirical(list),mce.Constant(2.5)]
+        >>> mce.prop_func(testfunc,data,sample_size=11,echo=False)
+        
+        [5.5 4.5 8.  4.5 5.5 8.  4.5 8.  9.5 5.5 8. ]
+        
+
     """
    
     np.random.seed(seed) #seed for randomization
