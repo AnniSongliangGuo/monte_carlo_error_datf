@@ -1,7 +1,6 @@
 from typing import Any #any kind of variable
 from collections.abc import Callable
 import numpy as np
-import random
 
 #We make each class
 class RandomInput:
@@ -36,7 +35,7 @@ class Empirical: #bootstrap picks from data using random choice
         data (list[float]): The empirical data provided from which to sample.
     """
     def __init__(self:object, data: list[float]):
-        """Initializes the object."""
+        """Initializes the object (list with data)."""
         self.data = data
 
     def sample(self:object, seed: any) -> float:
@@ -47,8 +46,7 @@ class Empirical: #bootstrap picks from data using random choice
             seed (any): The seed used to generate samples. Default None gives a random sample each time.
         
         """
-        random.seed(seed)
-        return random.choice(self.data)
+        return np.random.choice(self.data)
 
 
 class Model(RandomInput): #should take a model and return samples using the model?
