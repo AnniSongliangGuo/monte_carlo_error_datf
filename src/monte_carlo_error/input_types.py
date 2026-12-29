@@ -1,6 +1,6 @@
-from typing import Any #any kind of variable
-from collections.abc import Callable
-import numpy as np
+# from typing import Any #any kind of variable
+# from collections.abc import Callable
+# import numpy as np
 
 #We make each class
 class RandomInput:

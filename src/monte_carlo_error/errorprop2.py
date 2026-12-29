@@ -37,7 +37,6 @@ def prop_func(func: Callable, data: list[RandomInput], sample_size: int = 10_000
         >>> list = [2,5.5,3,7]
         >>> data = [mce.Empirical(list),mce.Constant(2.5)]
         >>> mce.prop_func(testfunc,data,sample_size=11,echo=False)
-        
         [5.5 4.5 8.  4.5 5.5 8.  4.5 8.  9.5 5.5 8. ]
         
 
