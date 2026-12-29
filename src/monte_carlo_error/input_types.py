@@ -1,13 +1,15 @@
 from typing import Any #any kind of variable
+from collections.abc import Callable
 import numpy as np
 import random
 
+#We make each class
 class RandomInput:
     """Class representing random variables""" 
     def sample(self, rng: np.random.Generator) -> Any:
         ...
 
-class Constant:
+class Constant: #returns constants
     """
     Class representing constants.
     """
@@ -23,7 +25,7 @@ class Constant:
         """
         return self.constant
 
-class Empirical:
+class Empirical: #bootstrap picks from data using random choice
     """
     Class representing empirical data.
     """
@@ -31,8 +33,15 @@ class Empirical:
         """Initializes the object."""
         self.data = data
 
-    def sample(self:object, rng: any) -> float:
+    def sample(self:object, seed: any) -> float:
         """Returns a random datapoint from a list of data"""
-        random.seed(rng)
+        random.seed(seed)
         return random.choice(self.data)
 
+
+class Model: #should take a model and return samples using the model?
+    def __init__(self:object, model: Callable):
+        self.model = model
+
+    def sample(self, seed: np.random.Generator):
+        return self.model(seed) #returns data using the model?
