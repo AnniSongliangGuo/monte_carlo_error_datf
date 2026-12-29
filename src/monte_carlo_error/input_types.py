@@ -12,6 +12,9 @@ class RandomInput:
 class Constant: #returns constants
     """
     Class representing constants.
+
+    Attributes:
+        constant (float): The constant that the data is generated as.
     """
     #you might not need to initialize for this one? it is just the constant after all
     # I changed my mind I feel it's nice to initialize
@@ -28,20 +31,43 @@ class Constant: #returns constants
 class Empirical: #bootstrap picks from data using random choice
     """
     Class representing empirical data.
+
+    Attributes:
+        data (list[float]): The empirical data provided from which to sample.
     """
     def __init__(self:object, data: list[float]):
         """Initializes the object."""
         self.data = data
 
     def sample(self:object, seed: any) -> float:
-        """Returns a random datapoint from a list of data"""
+        """
+        Returns a random datapoint from a list of data
+
+        Parameters:
+            seed (any): The seed used to generate samples. Default None gives a random sample each time.
+        
+        """
         random.seed(seed)
         return random.choice(self.data)
 
 
 class Model: #should take a model and return samples using the model?
+    """
+    Class representing data generated from a model.
+    
+    Attributes:
+        model (Callable): The model or function the data is generated from.
+    """
+
     def __init__(self:object, model: Callable):
+        """Initializes the object and the model."""
         self.model = model
 
     def sample(self, seed: np.random.Generator):
+        """
+        Returns the sample generated fromo the model and specific seed.
+
+        Parameters: 
+            seed (any): The seed used to generate samples. Default None gives a random sample each time.
+        """
         return self.model(seed) #returns data using the model?
