@@ -6,8 +6,15 @@ import numpy as np
 
 #We make each class
 class RandomInput:
-    """Class representing random variables""" 
+    """Class representing random variables    
+    """ 
     def sample(self, seed: np.random.Generator,size: int) -> Any:
+        """Sample generating template.
+            
+        Attributes:
+            seed (np.random.Generator): The random seed given to the data generation.
+
+            size (int): The amount of samples to be generated."""
         ...
 
 class Constant: #returns constants

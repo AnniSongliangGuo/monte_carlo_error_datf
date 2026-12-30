@@ -1,6 +1,6 @@
 import numpy as np
 from collections.abc import Callable #function dtype
-from monte_carlo_error.input_types import RandomInput
+from typing import Class
 
 
 #plan for editing the propagation function:
@@ -11,7 +11,7 @@ from monte_carlo_error.input_types import RandomInput
 #this means we might also rework the data paramerter's type?
 #the data's type should probably then be list[class[seed]]
 
-def prop_func(func: Callable, data: list[RandomInput], sample_size: int = 10_000, seed: any = None, echo: bool =False) -> np.ndarray[float]: #takes an error propagation function (func), and generates data from a list of criteria (data)
+def prop_func(func: Callable, data: list[Class], sample_size: int = 10_000, seed: any = None, echo: bool =False) -> np.ndarray[float]: #takes an error propagation function (func), and generates data from a list of criteria (data)
 
     """
     Errorpropagation function using Monte Carlo simulation. 
