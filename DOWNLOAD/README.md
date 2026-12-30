@@ -9,7 +9,7 @@ With this package, the user will be able to generate a set of data, errorpropaga
 1. Download the folder "DOWNLOAD". You can delete project-exercises.ipynb, media/ and instruction-part3.md
 2. Activate the environment the package will be installed in. The environment will need the package numpy (version 2.5.4 works)
 3. Navigate to the downloaded folder (MandatoryProject)
-4. Install the package with command "pip install -e"
+4. Install the package with command "pip install -e ."
 
 ## Main API
 The use of the package is split into two parts:
@@ -24,16 +24,30 @@ To errorpropagate, the function needs data. This data will be generated in the p
 - Normal($x,y$): Will generate an array of data picked from a normal distribution with mean $x$ and std $y$
 - Poisson($x$): Will generate an array of data picked from a Poisson distribution with lambda $x$
 - Uniform($x,y$): Will generate an array of data picked from an uniform distribution from $x$ to $y$
+- Model(): Will generate an array of data using a user-defined function/distribution. The function needs to be able to take a seed and size.
 
-write a little overview of the main things the user would interact with from your package:
-- what is your equivalent of the `RandomInput` blueprint?
-- what kinds of inputs do you provide and what do they do?
-- what is your propagation function and how does it work?
+### 2. Propagating using prop_func()
+The propagation function takes a function and the list of data requirements. It generates data from the list of requirements, and inputs it into the given function. It outputs the resulting, propagated data. 
 
-## Minimal Example
-construct a little coding example that shows your user how to quickly get started in practice.
-Put it in a code-block to render nicely such as:
-"```python
-from yourpackage import ...
-# your example ...
-```"
+The seed used to generate data and the data size can be manually changed for reproducibility. If just the list of data is desired, it is outputted by prop_func() by setting echo to True.
+
+## Example
+```
+import monte_carlo_error as mce
+import numpy as np
+
+def expfunc(rng:np.random.Generator):
+    return rng.exponential(10)
+
+list = [2, 5.5 ,3, 7]
+data = [mce.Empirical(list),mce.Model(expfunc)]
+
+def testfunc(a,b):
+    return a + b
+
+print(mce.prop_func(testfunc,data,sample_size=5,echo=True,seed=42))
+
+>>> [[ 3.          7.          2.          3.          3.        ]
+    [24.04208604 23.36189656 23.84761     2.7979429   0.864374  ]]
+
+```
