@@ -14,9 +14,9 @@ class Normal:
         self.mean = mean
         self.std = std
 
-    def sample(self:object,seed:any,size:int) -> float:
+    def sample(self:object,rng:np.random.Generator,size:int) -> float:
         """Returns samples from a normal distribution based on object attributes."""
-        return np.random.normal(self.mean,self.std,size=size)
+        return rng.normal(self.mean,self.std,size=size)
 
 class Poisson:
     """Class representing the Poisson distribution.
@@ -28,9 +28,9 @@ class Poisson:
         """Initializes the object and its attributes."""
         self.lam = lam
 
-    def sample(self:object, seed:any,size:int) -> float:
+    def sample(self:object, rng:np.random.Generator,size:int) -> float:
         """Returns samples from a Poisson distribution based on lambda."""
-        return np.random.poisson(self.lam,size=size)
+        return rng.poisson(self.lam,size=size)
 
 class Uniform:
     """
@@ -46,6 +46,6 @@ class Uniform:
         self.minval = min_value
         self.maxval = max_value
 
-    def sample(self:object,seed:any,size:int) -> float:
+    def sample(self:object,rng:np.random.Generator,size:int) -> float:
         """Returns a sample based on the uniform distribution, and the specified min- and max-value."""
-        return np.random.uniform(self.minval,self.maxval,size=size)
+        return rng.uniform(self.minval,self.maxval,size=size)

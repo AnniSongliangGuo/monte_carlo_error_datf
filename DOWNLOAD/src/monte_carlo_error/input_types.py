@@ -76,7 +76,7 @@ class Model(RandomInput): #should take a model and return samples using the mode
         """Initializes the object and the model."""
         self.model = model
 
-    def sample(self, seed: np.random.Generator,size:int):
+    def sample(self, rng: np.random.Generator,size:int):
         """
         Returns an array with the sample generated from the model.
 
@@ -85,4 +85,9 @@ class Model(RandomInput): #should take a model and return samples using the mode
 
             size (int): The amount of samples to be generated.
         """
-        return self.model(seed,size) #returns data using the model? and of a given size?
+
+        sample_list = np.array([])
+        for i in range(size):
+            sample = self.model(rng) #returns data using the model? and of a given size?
+            sample_list = np.append(sample_list,sample)
+        return sample_list

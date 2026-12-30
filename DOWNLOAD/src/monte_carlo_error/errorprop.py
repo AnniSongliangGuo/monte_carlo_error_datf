@@ -1,6 +1,5 @@
 import numpy as np
 from collections.abc import Callable #function dtype
-from typing import Class
 
 
 #plan for editing the propagation function:
@@ -11,7 +10,7 @@ from typing import Class
 #this means we might also rework the data paramerter's type?
 #the data's type should probably then be list[class[seed]]
 
-def prop_func(func: Callable, data: list[Class], sample_size: int = 10_000, seed: any = None, echo: bool =False) -> np.ndarray[float]: #takes an error propagation function (func), and generates data from a list of criteria (data)
+def prop_func(func: Callable, data: list[Callable], sample_size: int = 10_000, seed: any = None, echo: bool =False) -> np.ndarray[float]: #takes an error propagation function (func), and generates data from a list of criteria (data)
 
     """
     Errorpropagation function using Monte Carlo simulation. 
@@ -43,6 +42,7 @@ def prop_func(func: Callable, data: list[Class], sample_size: int = 10_000, seed
     """
    
     np.random.seed(seed) #seed for randomization
+    rng = np.random.default_rng(seed)
     all_data = np.empty(shape=(len(data),sample_size)) #we want to append the data distributions to an array
 
     if type(data) != list:
@@ -50,7 +50,7 @@ def prop_func(func: Callable, data: list[Class], sample_size: int = 10_000, seed
 
 
     for i in range(len(data)): #we go through the tuples list        
-        sample_list = data[i].sample(seed,sample_size) #should now use the method sample from whatever input type it is and get this seed
+        sample_list = data[i].sample(rng,sample_size) #should now use the method sample from whatever input type it is and get this seed
         all_data[i] = sample_list
 
     if echo == False:
