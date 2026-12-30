@@ -1,7 +1,7 @@
-# import numpy as np
-# from collections.abc import Callable #function dtype
-# from monte_carlo_error.input_types import RandomInput
-#commenting this out because i put it all in the __init__.py file
+import numpy as np
+from collections.abc import Callable #function dtype
+from monte_carlo_error.input_types import RandomInput
+
 
 #plan for editing the propagation function:
 #we import the randominputs as a type
@@ -49,11 +49,8 @@ def prop_func(func: Callable, data: list[RandomInput], sample_size: int = 10_000
         raise TypeError(f"Expected data to be of type list, not {type(data)}")
 
 
-    for i in range(len(data)): #we go through the tuples list
-        sample_list = np.array([])
-        for j in range(sample_size):
-            sample = data[i].sample(seed) #should now use the method sample from whatever input type it is and get this seed
-            sample_list = np.append(sample_list,sample)
+    for i in range(len(data)): #we go through the tuples list        
+        sample_list = data[i].sample(seed,sample_size) #should now use the method sample from whatever input type it is and get this seed
         all_data[i] = sample_list
 
     if echo == False:

@@ -1,13 +1,13 @@
-# from typing import Any #any kind of variable
-# from collections.abc import Callable
-# import numpy as np
+from typing import Any #any kind of variable
+from collections.abc import Callable
+import numpy as np
 
 #commented out because the init file does it for us
 
 #We make each class
 class RandomInput:
     """Class representing random variables""" 
-    def sample(self, seed: np.random.Generator) -> Any:
+    def sample(self, seed: np.random.Generator,size: int) -> Any:
         ...
 
 class Constant: #returns constants
@@ -23,11 +23,11 @@ class Constant: #returns constants
         """Initializes the object (constant)."""
         self.constant = constant
 
-    def sample(self:object,seed:any) -> float:
+    def sample(self:object,seed:any,size:int) -> float:
         """
         Returns the constant as the sample.
         """
-        return self.constant
+        return np.full(fill_value=self.constant,shape=size)
 
 class Empirical: #bootstrap picks from data using random choice
     """
@@ -40,7 +40,7 @@ class Empirical: #bootstrap picks from data using random choice
         """Initializes the object (list with data)."""
         self.data = data
 
-    def sample(self:object, seed: any) -> float:
+    def sample(self:object, seed: any, size: int) -> float:
         """
         Returns a random datapoint from a list of data
 
@@ -48,7 +48,7 @@ class Empirical: #bootstrap picks from data using random choice
             seed (any): The seed used to generate samples. Default None gives a random sample each time.
         
         """
-        return np.random.choice(self.data)
+        return np.random.choice(self.data,size=size)
 
 
 class Model(RandomInput): #should take a model and return samples using the model?
@@ -63,11 +63,11 @@ class Model(RandomInput): #should take a model and return samples using the mode
         """Initializes the object and the model."""
         self.model = model
 
-    def sample(self, seed: np.random.Generator):
+    def sample(self, seed: np.random.Generator,size:int):
         """
         Returns the sample generated fromo the model and specific seed.
 
         Parameters: 
             seed (any): The seed used to generate samples. Default None gives a random sample each time.
         """
-        return self.model(seed) #returns data using the model?
+        return self.model(seed,size) #returns data using the model? and of a given size?
