@@ -11,7 +11,7 @@ class RandomInput:
     def sample(self, seed: np.random.Generator,size: int) -> Any:
         """Sample generating template.
             
-        Attributes:
+        Parameters:
             seed (np.random.Generator): The random seed given to the data generation.
 
             size (int): The amount of samples to be generated."""
@@ -32,7 +32,12 @@ class Constant: #returns constants
 
     def sample(self:object,seed:any,size:int) -> float:
         """
-        Returns the constant as the sample.
+        Returns a numpy array with the constant as the sample.
+
+        Parameters:
+            seed (any): The random seed given to the data generation.
+
+            size (int): The amount of samples to be generated.
         """
         return np.full(fill_value=self.constant,shape=size)
 
@@ -49,11 +54,12 @@ class Empirical: #bootstrap picks from data using random choice
 
     def sample(self:object, seed: any, size: int) -> float:
         """
-        Returns a random datapoint from a list of data
+        Returns an array with randomly chosen datapoints from a list of data
 
         Parameters:
             seed (any): The seed used to generate samples. Default None gives a random sample each time.
-        
+
+            size (int): The amount of samples to be generated.        
         """
         return np.random.choice(self.data,size=size)
 
@@ -72,9 +78,11 @@ class Model(RandomInput): #should take a model and return samples using the mode
 
     def sample(self, seed: np.random.Generator,size:int):
         """
-        Returns the sample generated fromo the model and specific seed.
+        Returns an array with the sample generated from the model.
 
         Parameters: 
             seed (any): The seed used to generate samples. Default None gives a random sample each time.
+
+            size (int): The amount of samples to be generated.
         """
         return self.model(seed,size) #returns data using the model? and of a given size?
