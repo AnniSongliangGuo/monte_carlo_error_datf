@@ -86,8 +86,8 @@ class Model(RandomInput): #should take a model and return samples using the mode
             size (int): The amount of samples to be generated.
         """
 
-        sample_list = np.array([])
+        sample_list = np.empty(shape=size)
         for i in range(size):
             sample = self.model(rng) #returns data using the model? and of a given size?
-            sample_list = np.append(sample_list,sample)
+            sample_list[i] = sample
         return sample_list
