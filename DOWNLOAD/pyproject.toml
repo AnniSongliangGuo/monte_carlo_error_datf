@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "monte_carlo_error" # edit
-version = "0.1.0" # standard for first iteration of projects under development
+version = "0.1.5" # standard for first iteration of projects under development
 description = "DatF Mandatory project, errorpropagation package" # edit
 requires-python = ">=3.10" # indicate to conda/pip what version of python your package is compatible with
 
